@@ -16,11 +16,13 @@
   <link rel="preload" href="assets/fonts/humane-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/gallery.css">
+  <link rel="stylesheet" href="assets/challenge.css">
   <link rel="stylesheet" href="assets/jog.css">
   <script src="assets/music-data.js" defer></script>
   <script src="assets/site.js" defer></script>
   <script src="assets/jog.js" defer></script>
   <script src="assets/gallery.js" defer></script>
+  <script src="assets/challenge.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,7 +31,7 @@
       <img src="assets/monogram.svg" width="42" height="42" alt="">
     </a>
     <details class="site-menu">
-      <summary><span>Isaiah Grass</span><span class="menu-icon" aria-hidden="true"></span></summary>
+      <summary aria-label="Isaiah Grass menu"><span class="menu-name">Isaiah Grass</span><span class="menu-short" aria-hidden="true">Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
       <nav aria-label="Main navigation">
         <a href="#music">Music <span aria-hidden="true">↘</span></a>
         <a href="#videos">Videos <span aria-hidden="true">↘</span></a>
@@ -155,6 +157,51 @@
              alt="Isaiah Grass looks straight ahead as cameras crowd in from all sides.">
       </a>
     </nav>
+    <div class="challenge" data-challenge hidden>
+      <div class="challenge-invite">
+        <div>
+          <h3>Find the Frame</h3>
+          <p>Match three cropped details to their photographs.</p>
+        </div>
+        <button type="button" class="challenge-action" data-challenge-open aria-haspopup="dialog" aria-controls="challenge-dialog">
+          Play <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <dialog class="challenge-dialog" id="challenge-dialog" data-challenge-dialog aria-labelledby="challenge-title">
+        <header class="challenge-dialog-bar">
+          <h3 id="challenge-title">Find the Frame</h3>
+          <form method="dialog">
+            <button type="submit" class="challenge-close">Close <span aria-hidden="true">×</span></button>
+          </form>
+        </header>
+
+        <div class="challenge-body" data-challenge-round>
+          <p class="challenge-progress" data-challenge-progress tabindex="-1"></p>
+          <figure class="challenge-clue">
+            <div class="challenge-detail" data-challenge-detail>
+              <img data-challenge-photo alt="" width="960" height="720" decoding="async">
+            </div>
+            <figcaption data-challenge-description></figcaption>
+          </figure>
+          <div class="challenge-options" data-challenge-options aria-label="Choose the matching photograph" role="group"></div>
+          <div class="challenge-footer">
+            <p class="challenge-feedback" id="challenge-feedback" data-challenge-feedback role="status"></p>
+            <button type="button" class="challenge-action" data-challenge-next aria-describedby="challenge-feedback" hidden>
+              <span data-challenge-next-label>Next detail</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="challenge-result" data-challenge-result hidden>
+          <p class="challenge-progress">Complete</p>
+          <h4 data-challenge-score tabindex="-1"></h4>
+          <button type="button" class="challenge-action" data-challenge-replay>
+            Play again <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+      </dialog>
+    </div>
   </div>
 
   <dialog class="gallery-viewer" id="gallery-viewer" data-gallery-viewer aria-labelledby="gallery-viewer-title">
@@ -188,31 +235,56 @@
               <p class="eyebrow section-kicker">Music Store</p>
               <h2 class="display" id="shop-title">Merchandising</h2>
             </div>
-            <a class="text-link eyebrow" href="https://isaiahgrassmusic.com/" target="_blank" rel="noopener">Artist website <span aria-hidden="true">↗</span></a>
+            <a class="text-link eyebrow" href="https://isaiahgrassmusic.com/s/store" target="_blank" rel="noopener">Official merch shop <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="shop-grid">
-            <a class="shop-album" href="https://music.apple.com/us/album/expect-the-unexpected/590966781" target="_blank" rel="noopener">
-              <div class="shop-art">
-                <div class="shop-art-inner">
-                  <img src="assets/release-art/expect-the-unexpected.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="shop-shelf">
+            <div class="shop-grid" id="shop-products" data-shop-items>
+              <article class="shop-item">
+                <div class="shop-art">
+                  <div class="shop-art-inner shop-art-inner--cd"><img src="assets/release-art/expect-the-unexpected.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
                 </div>
-              </div>
-              <div class="shop-caption">
-                <div><span class="eyebrow">Digital album</span><strong>Expect the Unexpected</strong></div>
-                <span class="circle-icon" aria-hidden="true">↗</span>
-              </div>
-            </a>
-            <a class="shop-album" href="https://ffm.to/comin-for-ya-klubjumpers-remix" target="_blank" rel="noopener">
-              <div class="shop-art shop-art--single">
-                <div class="shop-art-inner">
-                  <img src="assets/release-art/comin-for-ya-klubjumpers.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                <div class="shop-caption">
+                  <p class="eyebrow">CD · Out of stock</p>
+                  <h3>Expect the Unexpected</h3>
+                  <a class="action action--primary" href="https://isaiahgrassmusic.com/s/store/product/12466" target="_blank" rel="noopener"><span aria-hidden="true">+</span> View CD <span aria-hidden="true">+</span></a>
                 </div>
-              </div>
-              <div class="shop-caption">
-                <div><span class="eyebrow">Digital single</span><strong>Comin For Ya (Klubjumpers Remix)</strong></div>
-                <span class="circle-icon" aria-hidden="true">↗</span>
-              </div>
-            </a>
+              </article>
+              <article class="shop-item">
+                <div class="shop-art shop-art--poster">
+                  <div class="shop-art-inner shop-art-inner--poster" aria-hidden="true"><span>Comin<br>For Ya</span></div>
+                </div>
+                <div class="shop-caption">
+                  <p class="eyebrow">Signed 8 × 10 print</p>
+                  <h3>Comin For Ya</h3>
+                  <a class="action action--primary" href="https://isaiahgrassmusic.com/s/store/product/16377" target="_blank" rel="noopener"><span aria-hidden="true">+</span> View poster <span aria-hidden="true">+</span></a>
+                </div>
+              </article>
+              <article class="shop-item">
+                <div class="shop-art shop-art--single">
+                  <div class="shop-art-inner shop-art-inner--single"><img src="assets/release-art/comin-for-ya-klubjumpers.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
+                </div>
+                <div class="shop-caption">
+                  <p class="eyebrow">Digital single</p>
+                  <h3>Comin For Ya (Klubjumpers Remix)</h3>
+                  <a class="action action--primary" href="https://ffm.to/comin-for-ya-klubjumpers-remix" target="_blank" rel="noopener"><span aria-hidden="true">+</span> Get the single <span aria-hidden="true">+</span></a>
+                </div>
+              </article>
+              <article class="shop-item">
+                <div class="shop-art">
+                  <div class="shop-art-inner"><img src="assets/release-art/expect-the-unexpected.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
+                </div>
+                <div class="shop-caption">
+                  <p class="eyebrow">Digital album</p>
+                  <h3>Expect the Unexpected</h3>
+                  <a class="action action--primary" href="https://music.apple.com/us/album/expect-the-unexpected/590966781" target="_blank" rel="noopener"><span aria-hidden="true">+</span> Get the album <span aria-hidden="true">+</span></a>
+                </div>
+              </article>
+            </div>
+            <div class="shop-controls" data-shop-controls hidden>
+              <button class="shop-arrow" type="button" data-shop-shift="-1" aria-label="Previous merchandise" aria-controls="shop-products">←</button>
+              <span class="shop-meter" aria-hidden="true"><i data-shop-meter></i></span>
+              <button class="shop-arrow" type="button" data-shop-shift="1" aria-label="Next merchandise" aria-controls="shop-products">→</button>
+            </div>
           </div>
         </div>
       </section>
@@ -245,7 +317,7 @@
           <h2 class="display" id="live-title">Upcoming Live</h2>
           <p>No upcoming dates announced.</p>
         </div>
-        <a class="action action--light" href="mailto:bookings@isaiahgrass.com"><span aria-hidden="true">+</span> Live booking <span aria-hidden="true">+</span></a>
+        <a class="action action--light" href="mailto:media@igmptv.com?subject=Isaiah%20Grass%20booking"><span aria-hidden="true">+</span> Live booking <span aria-hidden="true">+</span></a>
         <a class="text-link eyebrow live-alerts" href="https://www.bandsintown.com/a/1517658-isaiah-grass-singer-(the-official-page)" target="_blank" rel="noopener">Get show alerts <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -317,7 +389,7 @@
           <h2 class="display" id="recognition-title">Recognition</h2>
         </div>
         <div class="recognition-list">
-          <a href="https://www.bitterjesterfoundation.org/bitter-jester-music-festival-judge-isaiah-grass" target="_blank" rel="noopener">
+          <a href="https://isaiahgrassmusic.com/video/774f5236e8/american-idol-isaiah-grass-national-tv" target="_blank" rel="noopener">
             <span class="recognition-art"><img src="assets/images/press-lenses-960.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></span>
             <span><small class="eyebrow">Television · 2020</small><strong>American Idol</strong>Appeared as a contestant <span aria-hidden="true">↗</span></span>
           </a>
@@ -357,7 +429,7 @@
 
   <footer class="footer" id="contact">
     <div class="wrap">
-      <div class="footer-booking"><a class="action action--light" href="mailto:bookings@isaiahgrass.com"><span aria-hidden="true">+</span> Booking <span aria-hidden="true">+</span></a></div>
+      <div class="footer-booking"><a class="action action--light" href="mailto:media@igmptv.com?subject=Isaiah%20Grass%20booking"><span aria-hidden="true">+</span> Booking <span aria-hidden="true">+</span></a></div>
       <div class="footer-grid">
         <nav aria-label="Listen on streaming platforms">
           <h2 class="eyebrow">Listen</h2>
@@ -392,5 +464,3 @@
   <div class="status-toast" role="status" data-status></div>
 </body>
 </html>
-
-

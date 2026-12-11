@@ -1,12 +1,16 @@
 .gallery {
-  --gallery-foreground: var(--paper, #f5f1eb);
-  --gallery-support: var(--muted, #a9a19d);
-  --gallery-rule: var(--line, #373232);
+  --gallery-foreground: #f2ebe4;
+  --gallery-support: #b9afaa;
+  --gallery-rule: #453a3d;
   --gallery-accent: var(--red, #f24d45);
   padding-block: clamp(4rem, 9vw, 9rem);
   border-block-start: 1px solid var(--gallery-rule);
   background: var(--ink, #080808);
   color: var(--gallery-foreground);
+}
+
+.gallery .eyebrow {
+  color: var(--gallery-accent);
 }
 
 .gallery-heading {

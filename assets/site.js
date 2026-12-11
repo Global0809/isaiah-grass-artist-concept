@@ -22,6 +22,8 @@ let currentTrack = null;
 let currentRelease = 0;
 let pendingPlayback = false;
 let playbackRequest = 0;
+let reportedPlaybackFailure = -1;
+let previewTrigger = null;
 let toastTimer;
 const albumControls = [];
 const releaseCards = [];
@@ -82,14 +84,16 @@ function updateProgress() {
 }
 
 function reportUnavailable() {
-  if (!currentTrack) return;
+  if (!currentTrack || reportedPlaybackFailure === playbackRequest) return;
+  reportedPlaybackFailure = playbackRequest;
   pendingPlayback = false;
   updatePlaybackUI();
   showStatus("This audio preview is unavailable.", currentTrack.listen);
 }
 
-async function playPreview(track) {
+async function playPreview(track, trigger) {
   if (!track?.preview) return;
+  if (trigger) previewTrigger = trigger;
   const request = ++playbackRequest;
   const unchanged = trackMatches(track);
 
@@ -136,19 +140,20 @@ miniProgress.addEventListener("input", () => {
   }
 });
 document.querySelector("[data-player-close]").addEventListener("click", () => {
-  const previousTrack = currentTrack;
+  const restoreFocus = miniPlayer.contains(document.activeElement);
   pausePreview();
   currentTrack = null;
   audio.removeAttribute("src");
   audio.load();
   updatePlaybackUI();
-  if (previousTrack) {
-    const origin = albumControls.find(({ track }) => track.preview === previousTrack.preview);
-    const target = origin?.button || releasePreview;
-    if (target?.getBoundingClientRect().top > 0 && target.getBoundingClientRect().bottom < innerHeight) {
-      target.focus({ preventScroll: true });
-    }
+  if (restoreFocus) {
+    const rect = previewTrigger?.getBoundingClientRect();
+    const visibleTrigger = rect?.width && rect.height && rect.bottom > 0 && rect.top < innerHeight &&
+      !previewTrigger.closest('[hidden], [aria-hidden="true"]');
+    const focusTarget = visibleTrigger ? previewTrigger : document.querySelector(".site-menu summary");
+    focusTarget.focus({ preventScroll: true });
   }
+  previewTrigger = null;
 });
 
 for (const eventName of ["loadedmetadata", "durationchange", "timeupdate", "seeked"]) {
@@ -157,6 +162,9 @@ for (const eventName of ["loadedmetadata", "durationchange", "timeupdate", "seek
 for (const eventName of ["playing", "pause", "ended"]) {
   audio.addEventListener(eventName, updatePlaybackUI);
 }
+audio.addEventListener("error", () => {
+  if (audio.error) reportUnavailable();
+});
 
 function buildTracklist() {
   const tracks = document.createDocumentFragment();
@@ -189,7 +197,7 @@ function buildTracklist() {
     row.append(button);
     tracks.append(row);
     albumControls.push({ track, button });
-    button.addEventListener("click", () => playPreview(track));
+    button.addEventListener("click", (event) => playPreview(track, event.currentTarget));
   });
   albumList.append(tracks);
 }
@@ -260,8 +268,8 @@ function buildReleases() {
     image.decoding = "async";
     button.append(image);
 
-    button.addEventListener("click", () => {
-      if (index === currentRelease) playPreview(release);
+    button.addEventListener("click", (event) => {
+      if (index === currentRelease) playPreview(release, event.currentTarget);
       else selectRelease(index);
     });
     releaseCards.push(button);
@@ -274,7 +282,7 @@ function buildReleases() {
     button.addEventListener("click", () => selectRelease(currentRelease + Number(button.dataset.releaseShift)));
   }
 
-  releasePreview.addEventListener("click", () => playPreview(music.releases[currentRelease]));
+  releasePreview.addEventListener("click", (event) => playPreview(music.releases[currentRelease], event.currentTarget));
   stage.addEventListener("keydown", (event) => {
     const jumps = { ArrowLeft: currentRelease - 1, ArrowRight: currentRelease + 1, Home: 0, End: music.releases.length - 1 };
     if (!(event.key in jumps)) return;
@@ -311,6 +319,39 @@ function buildReleases() {
 
 if (music?.album?.length) buildTracklist();
 if (music?.releases?.length) buildReleases();
+
+const shopItems = document.querySelector("[data-shop-items]");
+const shopControls = document.querySelector("[data-shop-controls]");
+if (shopItems && shopControls) {
+  const [previous, next] = shopControls.querySelectorAll("[data-shop-shift]");
+  const meter = shopControls.querySelector("[data-shop-meter]");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function updateShopControls() {
+    const limit = shopItems.scrollWidth - shopItems.clientWidth;
+    const position = shopItems.scrollLeft;
+    shopControls.hidden = limit < 2;
+    previous.disabled = position < 2;
+    next.disabled = limit - position < 2;
+    const ratio = limit > 0 ? Math.min(1, Math.max(0, position / limit)) : 0;
+    meter.style.setProperty("--meter-shift", (ratio * 185.7) + "%");
+  }
+
+  for (const button of [previous, next]) {
+    button.addEventListener("click", () => {
+      const [first, second] = shopItems.children;
+      const step = second.offsetLeft - first.offsetLeft;
+      shopItems.scrollBy({
+        left: step * Number(button.dataset.shopShift),
+        behavior: reduceMotion.matches ? "instant" : "smooth",
+      });
+    });
+  }
+
+  shopItems.addEventListener("scroll", updateShopControls, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(updateShopControls).observe(shopItems);
+  updateShopControls();
+}
 
 const menu = document.querySelector(".site-menu");
 const menuSummary = menu.querySelector("summary");

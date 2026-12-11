@@ -17,7 +17,7 @@
     jog.className = 'release-jog';
     jog.hidden = nav.hidden;
     jog.innerHTML = `
-      <button class="release-jog-wheel" type="button" aria-label="Next release"
+      <button class="release-jog-wheel" type="button" aria-label="Release wheel, activate for next release"
               aria-keyshortcuts="ArrowLeft ArrowRight">
         <span class="release-jog-disc" aria-hidden="true"><span class="release-jog-label"></span></span>
       </button>

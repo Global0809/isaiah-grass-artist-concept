@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Comin For Ya",
+    "detail": "2026 · Klubjumpers Remix",
+    "duration": 15,
+    "preview": "https://p.scdn.co/mp3-preview/db4086549afc32fb0691b77da3348675c7199bcb",
+    "apple": null,
+    "spotify": "https://open.spotify.com/track/56xVxUNGrK3e103xZBU6hY",
+    "artwork": "assets/release-art/comin-for-ya-klubjumpers.webp",
+    "track": "Comin For Ya (Klubjumpers Remix)",
+    "listen": "https://ffm.to/comin-for-ya-klubjumpers-remix",
+    "trackDuration": 225
+  },
+  {
+    "title": "Comin for Ya",
+    "detail": "2023 · Original single",
+    "duration": 30,
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/48/ac/e0/48ace022-f2cd-2968-9fe3-21ca67f51dd6/mzaf_16296068924876825246.plus.aac.p.m4a",
+    "apple": "https://music.apple.com/us/album/comin-for-ya/1703525398",
+    "spotify": null,
+    "artwork": "assets/release-art/comin-for-ya.webp",
+    "track": "Comin for Ya",
+    "listen": "https://music.apple.com/us/album/comin-for-ya/1703525398",
+    "trackDuration": 215
+  },
+  {
+    "title": "I Need You",
+    "detail": "2022 · Single",
+    "duration": 30,
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/70/c4/1a/70c41a72-53b5-70e8-6f19-d72b0206dd17/mzaf_18192606976494828738.plus.aac.p.m4a",
+    "apple": "https://music.apple.com/us/album/i-need-you/1617431429",
+    "spotify": null,
+    "artwork": "assets/release-art/i-need-you.webp",
+    "track": "I Need You",
+    "listen": "https://music.apple.com/us/album/i-need-you/1617431429",
+    "trackDuration": 216
+  },
+  {
+    "title": "Wherever You Are",
+    "detail": "2020 · Single",
+    "duration": 30,
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/a3/ae/db/a3aedbe6-0964-07d1-a734-8ab4b64fac43/mzaf_8372996525030677139.plus.aac.p.m4a",
+    "apple": "https://music.apple.com/us/album/wherever-you-are/1499236979",
+    "spotify": "https://open.spotify.com/track/4hm0NG6BcQ8XQcqFg21EYA",
+    "artwork": "assets/release-art/wherever-you-are.webp",
+    "track": "Wherever You Are",
+    "listen": "https://music.apple.com/us/album/wherever-you-are/1499236979",
+    "trackDuration": 256
+  },
+  {
+    "title": "Climb Over Mountains",
+    "detail": "2016 · Single",
+    "duration": 30,
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/Music49/v4/eb/8b/ea/eb8beaf0-fa7e-7002-8e6f-d64de2b3c7b3/mzaf_5835203278664694859.plus.aac.p.m4a",
+    "apple": "https://music.apple.com/us/album/climb-over-mountains/1079645128",
+    "spotify": "https://open.spotify.com/track/5bxJHY1DCa8xvD5oMmVD9f",
+    "artwork": "assets/release-art/climb-over-mountains.webp",
+    "track": "Climb Over Mountains",
+    "listen": "https://music.apple.com/us/album/climb-over-mountains/1079645128",
+    "trackDuration": 228
+  },
+  {
+    "title": "Expect the Unexpected",
+    "detail": "Debut album",
+    "duration": 30,
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/8a/19/b6/8a19b642-ce28-9388-5701-3e0870a636c5/mzaf_3253441905289847470.plus.aac.p.m4a",
+    "apple": "https://music.apple.com/us/album/expect-the-unexpected/590966781",
+    "spotify": null,
+    "artwork": "assets/release-art/expect-the-unexpected.webp",
+    "track": "Expect the Unexpected",
+    "listen": "https://music.apple.com/us/album/expect-the-unexpected/590966781",
+    "trackDuration": 222
+  }
+]

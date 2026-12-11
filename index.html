@@ -9,7 +9,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Isaiah Grass">
   <meta property="og:description" content="Music, videos, and live bookings. An artist website concept.">
+  <meta property="og:url" content="https://global0809.github.io/isaiah-grass-artist-concept/">
   <meta property="og:image" content="https://global0809.github.io/isaiah-grass-artist-concept/assets/images/rose-hero-social.jpg">
+  <meta property="og:image:alt" content="Isaiah Grass seated among red roses">
   <meta name="twitter:card" content="summary_large_image">
   <title>Isaiah Grass | Music &amp; Live</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
@@ -79,6 +81,7 @@
             </div>
           </div>
           <div class="track-panel">
+              <img class="track-backdrop" src="assets/images/studio-mic-960.webp" width="960" height="720" alt="" loading="lazy" decoding="async">
               <div class="track-head eyebrow"><span>Tracklist</span><span>Full track</span></div>
               <ol class="track-list" data-album-tracks></ol>
               <noscript>
@@ -159,13 +162,17 @@
     </nav>
     <div class="challenge" data-challenge hidden>
       <div class="challenge-invite">
-        <div>
-          <h3>Find the Frame</h3>
-          <p>Match three cropped details to their photographs.</p>
-        </div>
-        <button type="button" class="challenge-action" data-challenge-open aria-haspopup="dialog" aria-controls="challenge-dialog">
-          Play <span aria-hidden="true">→</span>
-        </button>
+            <img class="challenge-poster" src="./assets/images/analog-tv-960.webp" srcset="./assets/images/analog-tv-960.webp 960w, ./assets/images/analog-tv-1600.webp 1600w" sizes="92vw" width="1600" height="1200" alt="" loading="lazy" decoding="async">
+            <div class="challenge-promo-title">
+              <p class="eyebrow">Photo challenge</p>
+              <h3>Find<br>the Frame</h3>
+            </div>
+            <div class="challenge-promo-action">
+              <p>Match three cropped details to their photographs.</p>
+              <button type="button" class="challenge-action" data-challenge-open aria-haspopup="dialog" aria-controls="challenge-dialog">
+                Play <span aria-hidden="true">→</span>
+              </button>
+            </div>
       </div>
 
       <dialog class="challenge-dialog" id="challenge-dialog" data-challenge-dialog aria-labelledby="challenge-title">
@@ -296,6 +303,8 @@
             <a href="https://open.spotify.com/artist/7Jwb6J59CDYkV3rniocCBS" target="_blank" rel="noopener"><img src="assets/platforms/spotify.svg" alt="" width="29" height="29" loading="lazy">Spotify</a>
             <a href="https://music.apple.com/us/artist/isaiah-grass/414122947" target="_blank" rel="noopener"><img src="assets/platforms/applemusic.svg" alt="" width="29" height="29" loading="lazy">Apple Music</a>
             <a href="https://www.youtube.com/@IsaiahGrass" target="_blank" rel="noopener"><img src="assets/platforms/youtube.svg" alt="" width="29" height="29" loading="lazy">YouTube</a>
+            <a href="https://www.pandora.com/artist/isaiah-grass/ARKhZpvgfcjgwXg" target="_blank" rel="noopener"><img src="assets/platforms/pandora.svg" alt="" width="29" height="29" loading="lazy">Pandora</a>
+            <a href="https://www.reverbnation.com/isaiahgrass" target="_blank" rel="noopener"><img src="assets/platforms/reverbnation.svg" alt="" width="29" height="29" loading="lazy">ReverbNation</a>
           </div>
         </div>
       </section>
@@ -405,13 +414,15 @@
       </div>
     </section>
 
-    <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="about-transition" aria-hidden="true"><img src="assets/monogram.svg" alt="" width="96" height="96" loading="lazy"></div>
+    <section class="section about" id="about" aria-label="About Isaiah Grass">
       <div class="wrap about-grid">
         <div class="about-monogram" aria-hidden="true"></div>
         <div class="about-copy">
           <p class="eyebrow section-kicker">About</p>
           <h2 class="display" id="about-title">Isaiah Grass</h2>
-          <p>Isaiah Grass is a Chicago-based singer-songwriter whose music moves between pop, rock, and dance. His debut album <em>Expect the Unexpected</em> pairs club tracks with ballads. His releases since then include “Wherever You Are,” “I Need You,” and the Klubjumpers remix of “Comin For Ya.”</p>
+          <p>Isaiah Grass is a Chicago-based singer-songwriter whose music moves between pop, rock, and dance. Following his debut album <em>Expect the Unexpected</em>, he released “Wherever You Are,” “I Need You,” and the Klubjumpers remix of “Comin For Ya.”</p>
+          <p>He appeared on <em>American Idol</em> in 2020 and now interviews emerging artists on his syndicated TV and radio program, <em>The Isaiah Grass Show</em>.</p>
           <div class="about-links">
             <a class="action action--outline" href="https://isaiahgrassmusic.com/pdf/press-kit" target="_blank" rel="noopener">Press kit <span aria-hidden="true">↗</span></a>
             <a class="text-link eyebrow" href="https://isaiahgrassmusic.com/" target="_blank" rel="noopener">Official site <span aria-hidden="true">↗</span></a>
@@ -428,6 +439,12 @@
   </main>
 
   <footer class="footer" id="contact">
+    <nav class="footer-strap" aria-label="Explore Isaiah Grass">
+      <a href="#live">Live</a><img src="assets/monogram.svg" width="48" height="48" alt="" loading="lazy">
+      <a href="#music">Music</a><img src="assets/monogram.svg" width="48" height="48" alt="" loading="lazy">
+      <a href="#videos">Watch</a><img src="assets/monogram.svg" width="48" height="48" alt="" loading="lazy">
+      <a href="#about">About</a>
+    </nav>
     <div class="wrap">
       <div class="footer-booking"><a class="action action--light" href="mailto:media@igmptv.com?subject=Isaiah%20Grass%20booking"><span aria-hidden="true">+</span> Booking <span aria-hidden="true">+</span></a></div>
       <div class="footer-grid">
@@ -436,8 +453,9 @@
           <a href="https://open.spotify.com/artist/7Jwb6J59CDYkV3rniocCBS" target="_blank" rel="noopener">Spotify <span aria-hidden="true">↗</span></a>
           <a href="https://music.apple.com/us/artist/isaiah-grass/414122947" target="_blank" rel="noopener">Apple Music <span aria-hidden="true">↗</span></a>
           <a href="https://www.youtube.com/@IsaiahGrass" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a>
+          <a href="https://www.reverbnation.com/isaiahgrass" target="_blank" rel="noopener">ReverbNation <span aria-hidden="true">↗</span></a>
         </nav>
-        <a class="footer-mark" href="#top" aria-label="Back to the top"><span aria-hidden="true"></span></a>
+        <a class="footer-mark" href="#top" aria-label="Back to the top"><img src="assets/images/rose-hero-desktop-960.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></a>
         <nav aria-label="Follow Isaiah Grass">
           <h2 class="eyebrow">Follow</h2>
           <a href="https://www.instagram.com/isaiahgmusic" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>

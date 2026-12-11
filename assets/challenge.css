@@ -13,15 +13,46 @@
 }
 
 .challenge-invite {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .7rem 1.2rem;
-  padding: clamp(.85rem, 2.5vw, 1.6rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  align-items: end;
+  gap: 1rem 3rem;
+  min-height: clamp(360px, 48vw, 715px);
+  padding: clamp(19px, 2.5vw, 47px);
   border: 1px solid var(--challenge-line);
+  overflow: hidden;
+  background: #211b19;
 }
 
-.challenge-invite h3,
+.challenge-invite::after,
+.challenge-poster {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.challenge-invite::after {
+  content: "";
+  background: linear-gradient(0deg, rgb(20 13 15 / .97), rgb(18 11 14 / .28) 55%, transparent),
+    linear-gradient(90deg, rgb(20 9 9 / .47), transparent 65%);
+}
+
+.challenge-poster {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 51%;
+}
+
+.challenge-invite h3 {
+  margin: 0;
+  text-transform: uppercase;
+  font: 700 clamp(6rem, 15vw, 14rem)/.79 var(--display, Impact, sans-serif);
+}
+
 .challenge-dialog-bar h3 {
   margin: 0;
   font: 800 clamp(1.32rem, 3vw, 2.5rem)/.95 var(--display, Impact, sans-serif);
@@ -29,11 +60,21 @@
 }
 
 .challenge-invite p {
-  margin: .45rem 0 0;
-  color: var(--challenge-muted);
-  font-size: clamp(.75rem, 1.6vw, .94rem);
+  margin: .45rem 0 .75rem;
+  color: #f2ebe4;
+  font-size: clamp(.83rem, 1.8vw, 1rem);
   line-height: 1.38;
 }
+
+.challenge-promo-title .eyebrow { font-size: .68rem; }
+.challenge-promo-action { padding: 0 0 .45rem; }
+.challenge-invite .challenge-action {
+  min-width: 116px;
+  border-color: var(--challenge-accent);
+  background: var(--challenge-accent);
+  color: #180e0d;
+}
+.challenge-invite .challenge-action:hover { border-color: var(--challenge-text); background: var(--challenge-text); }
 
 .challenge-action,
 .challenge-close {
@@ -244,6 +285,17 @@ html:has(.challenge-dialog[open]) {
   .challenge-detail {
     aspect-ratio: 3.4;
   }
+}
+
+@media (max-width: 640px) {
+  .challenge-invite {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: .3rem;
+    min-height: clamp(345px, 105vw, 540px);
+  }
+  .challenge-invite h3 { font-size: clamp(5.75rem, 22.7vw, 8rem); }
+  .challenge-poster { object-position: 55% center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

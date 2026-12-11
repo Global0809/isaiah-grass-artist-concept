@@ -87,6 +87,7 @@ function reportUnavailable() {
   if (!currentTrack || reportedPlaybackFailure === playbackRequest) return;
   reportedPlaybackFailure = playbackRequest;
   pendingPlayback = false;
+  audio.pause();
   updatePlaybackUI();
   showStatus("This audio preview is unavailable.", currentTrack.listen);
 }
@@ -260,12 +261,12 @@ function buildReleases() {
     button.type = "button";
 
     const image = document.createElement("img");
-    image.src = release.artwork;
     image.alt = "";
     image.width = 600;
     image.height = 600;
     image.loading = "lazy";
     image.decoding = "async";
+    image.src = release.artwork;
     button.append(image);
 
     button.addEventListener("click", (event) => {
@@ -356,7 +357,14 @@ if (shopItems && shopControls) {
 const menu = document.querySelector(".site-menu");
 const menuSummary = menu.querySelector("summary");
 menu.addEventListener("click", (event) => {
-  if (event.target.closest("a")) menu.open = false;
+  const link = event.target.closest("a");
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  menu.open = false;
+  const heading = document.getElementById(link.hash.slice(1))?.querySelector("h2");
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
 });
 document.addEventListener("click", (event) => {
   if (menu.open && !menu.contains(event.target)) menu.open = false;

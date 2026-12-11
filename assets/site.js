@@ -105,6 +105,8 @@ async function playPreview(track, trigger) {
     return;
   }
 
+  toast.replaceChildren();
+  clearTimeout(toastTimer);
   if (!unchanged || audio.error) {
     audio.pause();
     currentTrack = track;

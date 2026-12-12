@@ -16,7 +16,7 @@
   <title>Isaiah Grass | Music &amp; Live</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/humane-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=portal">
   <link rel="stylesheet" href="assets/gallery.css">
   <link rel="stylesheet" href="assets/jog.css">
   <script src="assets/music-data.js" defer></script>
@@ -33,6 +33,7 @@
     <details class="site-menu">
       <summary aria-label="Isaiah Grass menu"><span class="menu-name">Isaiah Grass</span><span class="menu-short" aria-hidden="true">Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
       <nav aria-label="Main navigation">
+        <a href="#portal">3D Portal <span aria-hidden="true">↘</span></a>
         <a href="#music">Music <span aria-hidden="true">↘</span></a>
         <a href="#videos">Videos <span aria-hidden="true">↘</span></a>
         <a href="#gallery">Gallery <span aria-hidden="true">↘</span></a>
@@ -54,8 +55,24 @@
           <h1 id="artist-name">Isaiah <span>Grass</span></h1>
           <a class="action action--primary" href="#music"><span aria-hidden="true">+</span> Explore the music <span aria-hidden="true">+</span></a>
         </div>
-        <a class="hero-next eyebrow" href="#music"><span>Scroll to explore</span><span class="circle-icon" aria-hidden="true">↓</span></a>
+        <a class="hero-next eyebrow" href="#portal" aria-label="Scroll to explore the 3D portal"><span>Scroll to explore</span><span class="circle-icon" aria-hidden="true">↓</span></a>
       </div>
+    </section>
+
+    <section class="world-portal" id="portal" aria-labelledby="portal-title">
+      <a class="wrap portal-panel" href="https://global0809.github.io/isaiah-grass/" aria-labelledby="portal-action">
+        <div class="portal-copy">
+          <p class="eyebrow section-kicker">3D experience</p>
+          <h2 id="portal-title">Enter the <span>Unexpected</span></h2>
+          <p class="portal-description">Step into Isaiah’s 3D world for music, photography, and video.</p>
+          <span class="action action--primary" id="portal-action">Enter the portal <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="portal-visual" aria-hidden="true">
+          <div class="portal-frame">
+            <img src="assets/images/stage-lights-960.webp" srcset="assets/images/stage-lights-960.webp 960w, assets/images/stage-lights-1600.webp 1600w" sizes="(max-width: 760px) 65vw, 340px" width="960" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+      </a>
     </section>
 
     <div class="launch-world">

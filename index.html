@@ -18,13 +18,11 @@
   <link rel="preload" href="assets/fonts/humane-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/gallery.css">
-  <link rel="stylesheet" href="assets/challenge.css">
   <link rel="stylesheet" href="assets/jog.css">
   <script src="assets/music-data.js" defer></script>
   <script src="assets/site.js" defer></script>
   <script src="assets/jog.js" defer></script>
   <script src="assets/gallery.js" defer></script>
-  <script src="assets/challenge.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -160,55 +158,6 @@
              alt="Isaiah Grass looks straight ahead as cameras crowd in from all sides.">
       </a>
     </nav>
-    <div class="challenge" data-challenge hidden>
-      <div class="challenge-invite">
-            <img class="challenge-poster" src="./assets/images/analog-tv-960.webp" srcset="./assets/images/analog-tv-960.webp 960w, ./assets/images/analog-tv-1600.webp 1600w" sizes="92vw" width="1600" height="1200" alt="" loading="lazy" decoding="async">
-            <div class="challenge-promo-title">
-              <p class="eyebrow">Photo challenge</p>
-              <h3>Find<br>the Frame</h3>
-            </div>
-            <div class="challenge-promo-action">
-              <p>Match three cropped details to their photographs.</p>
-              <button type="button" class="challenge-action" data-challenge-open aria-haspopup="dialog" aria-controls="challenge-dialog">
-                Play <span aria-hidden="true">→</span>
-              </button>
-            </div>
-      </div>
-
-      <dialog class="challenge-dialog" id="challenge-dialog" data-challenge-dialog aria-labelledby="challenge-title">
-        <header class="challenge-dialog-bar">
-          <h3 id="challenge-title">Find the Frame</h3>
-          <form method="dialog">
-            <button type="submit" class="challenge-close">Close <span aria-hidden="true">×</span></button>
-          </form>
-        </header>
-
-        <div class="challenge-body" data-challenge-round>
-          <p class="challenge-progress" data-challenge-progress tabindex="-1"></p>
-          <figure class="challenge-clue">
-            <div class="challenge-detail" data-challenge-detail>
-              <img data-challenge-photo alt="" width="960" height="720" decoding="async">
-            </div>
-            <figcaption data-challenge-description></figcaption>
-          </figure>
-          <div class="challenge-options" data-challenge-options aria-label="Choose the matching photograph" role="group"></div>
-          <div class="challenge-footer">
-            <p class="challenge-feedback" id="challenge-feedback" data-challenge-feedback role="status"></p>
-            <button type="button" class="challenge-action" data-challenge-next aria-describedby="challenge-feedback" hidden>
-              <span data-challenge-next-label>Next detail</span><span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="challenge-result" data-challenge-result hidden>
-          <p class="challenge-progress">Complete</p>
-          <h4 data-challenge-score tabindex="-1"></h4>
-          <button type="button" class="challenge-action" data-challenge-replay>
-            Play again <span aria-hidden="true">↻</span>
-          </button>
-        </div>
-      </dialog>
-    </div>
   </div>
 
   <dialog class="gallery-viewer" id="gallery-viewer" data-gallery-viewer aria-labelledby="gallery-viewer-title">
